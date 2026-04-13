@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "w2hR73JheBU=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\delah\\OneDrive\\Documentos\\estetica\\backend\\src\\HashGenerator\\HashGenerator.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\delah\\.nuget\\packages\\bcrypt.net-next\\4.0.0\\bcrypt.net-next.4.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
