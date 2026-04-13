@@ -1,0 +1,76 @@
+<div class="card card-flush">
+  <div class="card-header pt-7">
+    <h3 class="card-title align-items-start flex-column">
+      <span class="card-label fw-bold text-gray-900">Antecedentes Médicos</span>
+      <span class="text-gray-500 mt-1 fw-semibold fs-6">Gestión de antecedentes</span>
+    </h3>
+  </div>
+  
+  <div class="card-body">
+    <div class="row mb-4">
+      <div class="col-md-4">
+        <label class="form-label">Buscar Paciente</label>
+        <select class="form-select" (change)="onPacienteSelected($event)">
+          <option value="">Seleccionar paciente...</option>
+          @for (paciente of pacientes; track paciente.id) {
+            <option [value]="paciente.id">{{ paciente.nombre }} {{ paciente.apellido }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    @if (selectedPacienteId) {
+      <div class="card border mb-4">
+        <div class="card-header">
+          <h5 class="mb-0">Paciente: {{ selectedPacienteNombre }}</h5>
+        </div>
+        <div class="card-body">
+          @if (antecedente) {
+            <div class="row g-3">
+              <div class="col-md-12">
+                <label class="form-label">Alergias</label>
+                <textarea class="form-control" [(ngModel)]="antecedenteForm.alergias" rows="2"></textarea>
+              </div>
+              <div class="col-md-12">
+                <label class="form-label">Patologías Crónicas</label>
+                <textarea class="form-control" [(ngModel)]="antecedenteForm.patologiasCronicas" rows="2"></textarea>
+              </div>
+              <div class="col-md-12">
+                <label class="form-label">Cirugías Previas</label>
+                <textarea class="form-control" [(ngModel)]="antecedenteForm.cirugiasPrevias" rows="2"></textarea>
+              </div>
+              <div class="col-md-12">
+                <label class="form-label">Medicamentos Actuales</label>
+                <textarea class="form-control" [(ngModel)]="antecedenteForm.medicamentosActuales" rows="2"></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Hábitos Tóxicos</label>
+                <input type="text" class="form-control" [(ngModel)]="antecedenteForm.habitosToxicos" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Observaciones Piel</label>
+                <input type="text" class="form-control" [(ngModel)]="antecedenteForm.observacionesPiel" />
+              </div>
+              <div class="col-md-12">
+                <label class="form-label">Antecedentes Familiares</label>
+                <textarea class="form-control" [(ngModel)]="antecedenteForm.antecedentesFamiliares" rows="2"></textarea>
+              </div>
+              <div class="col-md-12">
+                <button class="btn btn-primary" (click)="saveAntecedente()">Guardar</button>
+              </div>
+            </div>
+          } @else {
+            <div class="text-center py-4">
+              <p class="text-muted">No hay antecedentes registrados</p>
+              <button class="btn btn-primary" (click)="createAntecedente()">Crear Antecedentes</button>
+            </div>
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="text-center py-4">
+        <p class="text-muted">Seleccione un paciente para gestionar sus antecedentes médicos</p>
+      </div>
+    }
+  </div>
+</div>
